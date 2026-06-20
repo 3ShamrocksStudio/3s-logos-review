@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3S Design System — Step 1: Logos + Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0d12; --bg2:#14161f; --panel:#181a24; --line:#2a2d3a;
+    --ink:#f4f1ea; --muted:#9aa0b4; --faint:#6b7188;
+    --green:#7ec98a; --heart1:#9fe06a; --heart2:#3fae6a;
+    --accent:#9fe06a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1b2030 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{padding:70px 0 30px;text-align:center}
+  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:22px}
+  .heart{display:inline-block;width:34px;height:34px;vertical-align:-8px;margin-right:6px}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,5vw,52px);
+    letter-spacing:-.02em;line-height:1.08}
+  h1 .em{background:linear-gradient(90deg,var(--heart1),var(--heart2));-webkit-background-clip:text;
+    background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:17px}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  .pill{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);
+    background:rgba(255,255,255,.02)}
+  .pill b{color:var(--green)}
+
+  /* Section */
+  section{padding:46px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;
+    border-bottom:1px solid var(--line);padding-bottom:14px}
+  .sec-num{font-family:'Space Mono',monospace;color:var(--faint);font-size:13px}
+  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:23px;letter-spacing:-.01em}
+  .sec-note{color:var(--muted);font-size:14.5px;margin:14px 0 28px;max-width:760px}
+
+  /* Grid */
+  .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:#3a3f52}
+  .stage{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .stage img{width:100%;height:100%;object-fit:cover;display:block}
+  .stage.contain img{object-fit:contain;padding:6%}
+  .tag{position:absolute;top:12px;left:12px;font-family:'Space Mono',monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:6px;
+    background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(4px)}
+  .tag.pick{background:linear-gradient(90deg,var(--heart2),var(--heart1));color:#0c1a0f;font-weight:700}
+  .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em}
+  .name small{display:block;font-family:'Inter';font-weight:500;font-size:12.5px;color:var(--faint);
+    letter-spacing:.02em;margin-top:2px}
+  .desc{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .sw{display:flex;gap:7px;margin-top:4px}
+  .sw span{width:20px;height:20px;border-radius:6px;border:1px solid rgba(255,255,255,.12)}
+
+  /* Pair layout for refinements */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .pair .half{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
+  .pair .half img{width:100%;height:100%;object-fit:cover}
+  .pair .half.contain img{object-fit:contain;padding:9%}
+  .pair .half:first-child{border-right:1px solid var(--line)}
+  .ba{position:absolute;bottom:10px;left:10px;font-family:'Space Mono',monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:5px;
+    background:rgba(0,0,0,.6);color:#fff}
+
+  footer{margin:70px 0 50px;text-align:center;color:var(--faint);font-size:13px;
+    border-top:1px solid var(--line);padding-top:30px}
+  footer a{color:var(--green);text-decoration:none}
+  .approve{margin:38px auto 0;max-width:760px;background:linear-gradient(180deg,#161a24,#11131b);
+    border:1px solid var(--line);border-radius:16px;padding:26px 28px;text-align:center}
+  .approve h3{font-family:'Space Grotesk';font-weight:600;font-size:18px;margin-bottom:8px}
+  .approve p{color:var(--muted);font-size:14px}
+  @media(max-width:560px){.pair{grid-template-columns:1fr}.pair .half:first-child{border-right:none;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">3Shamrocks Studio · Design System</div>
+    <h1>
+      <svg class="heart" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9fe06a"/><stop offset="1" stop-color="#3fae6a"/></linearGradient></defs>
+        <path d="M50 26 C44 8 14 10 14 38 C14 60 40 74 50 92 C60 74 86 60 86 38 C86 10 56 8 50 26 Z"
+          fill="url(#hg)"/>
+        <path d="M50 30 C50 50 50 70 50 90" stroke="#0c0d12" stroke-width="5" fill="none" opacity=".25"/>
+      </svg>
+      Step 1 — <span class="em">Logos</span> + Foundations
+    </h1>
+    <p class="sub">One place to review an original, premium logo for every 3S product — each distinct,
+      each in its own palette, all sharing the studio's green-heart family thread. Real art generated
+      with xAI Grok. Step&nbsp;1 of the design system; nothing else is built yet.</p>
+    <div class="meta-row">
+      <span class="pill">ART · <b>Grok grok-imagine-image</b></span>
+      <span class="pill">PRODUCTS · <b>10</b></span>
+      <span class="pill">RULE · <b>large · un-boxed · premium</b></span>
+      <span class="pill">STATUS · <b>awaiting Dave's approval</b></span>
+    </div>
+  </header>
+
+  <!-- 1. NEW PRODUCT LOGOS -->
+  <section id="new">
+    <div class="sec-head"><span class="sec-num">01</span><h2>New product logos</h2></div>
+    <p class="sec-note">Four products that had no logo. Each is a fresh, original mark — large, never
+      boxed in a circle, with its own distinct palette. Where two concepts are shown, the
+      <b>PICK</b> is the recommended direction.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="stage"><span class="tag pick">Pick</span><img src="assets/milo-a.jpg" alt="Milo logo concept A"></div>
+        <div class="body">
+          <div class="name">Milo <small>Kids' emotional-support companion</small></div>
+          <p class="desc">A soft, round, gender-neutral creature — dog-hearted but a blank slate any child
+            can claim. The amber heart on its belly ties quietly to the 3S green-heart.</p>
+          <div class="sw"><span style="background:#8fbf8a"></span><span style="background:#9fc6e0"></span><span style="background:#f4b65a"></span><span style="background:#f7f4ee"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage"><span class="tag">Alt</span><img src="assets/milo-b.jpg" alt="Milo logo concept B"></div>
+        <div class="body">
+          <div class="name">Milo — alt <small>"growing together" sprout cradle</small></div>
+          <p class="desc">A sleeping companion cradled in a sprout & vine — the app's growth arc as a calm,
+            minimal mark. Gentler, more abstract alternative.</p>
+          <div class="sw"><span style="background:#8fbf8a"></span><span style="background:#9fc6e0"></span><span style="background:#f4b65a"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage" style="background:#f3ecd9"><span class="tag pick">Pick</span><img src="assets/ezra-b.jpg" alt="Ezra logo concept"></div>
+        <div class="body">
+          <div class="name">Ezra · עזרה <small>Plain-Hebrew helper for seniors</small></div>
+          <p class="desc">A warm hand offering a guiding star — "let's do this together." Dignified and
+            grown-up, never childish. (The cupped-hands concept was strong but sat inside a circle, so
+            this un-boxed version wins.)</p>
+          <div class="sw"><span style="background:#7c8a3f"></span><span style="background:#cbb36a"></span><span style="background:#e9c97a"></span><span style="background:#f3ecd9"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage" style="background:#eef6f4"><span class="tag pick">Pick</span><img src="assets/chore-a.jpg" alt="Chore Wars logo"></div>
+        <div class="body">
+          <div class="name">Chore Wars <small>Family chore quest game</small></div>
+          <p class="desc">A friendly heroic shield with a star and crossed broom + duster — playful
+            quest energy that still reads as a real, trustworthy family tool.</p>
+          <div class="sw"><span style="background:#2e6fd6"></span><span style="background:#2fb3a3"></span><span style="background:#ffd23f"></span><span style="background:#ff7a6b"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage" style="background:#f4f7f9"><span class="tag pick">Pick</span><img src="assets/hogen-a.jpg" alt="Hogen logo concept A"></div>
+        <div class="body">
+          <div class="name">Hogen <small>Anti-rent-gouging · fair housing</small></div>
+          <p class="desc">Balanced scales cradling a home — fairness made literal. Civic, trustworthy,
+            mission-driven. (Hogen / הגן = "defend / shield".)</p>
+          <div class="sw"><span style="background:#143c52"></span><span style="background:#2f7d4f"></span><span style="background:#caa45a"></span><span style="background:#f4f7f9"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage" style="background:#f4f7f9"><span class="tag">Alt</span><img src="assets/hogen-b.jpg" alt="Hogen logo concept B"></div>
+        <div class="body">
+          <div class="name">Hogen — alt <small>protective shield + home</small></div>
+          <p class="desc">A shield sheltering a home with a balance motif — leans harder on
+            "protection". Strong alternative if the scales feel too legal.</p>
+          <div class="sw"><span style="background:#143c52"></span><span style="background:#2f7d4f"></span><span style="background:#caa45a"></span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. MASCOTS -->
+  <section id="mascots">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Media-Network mascots</h2></div>
+    <p class="sec-note">Scout, Fetch, Inq & Echo had detailed brand kits but <b>no actual logo files</b> —
+      so each was generated fresh from its locked palette and character. These are the recommended marks.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="stage"><span class="tag pick">New</span><img src="assets/scout-a.jpg" alt="Scout mascot"></div>
+        <div class="body">
+          <div class="name">Scout <small>AI for real-estate agents</small></div>
+          <p class="desc">A dapper bloodhound detective — bowtie, magnifying glass — who sniffs out the
+            deal. Navy + brass, editorial premium.</p>
+          <div class="sw"><span style="background:#0d1d31"></span><span style="background:#d9a441"></span><span style="background:#f4ecdd"></span><span style="background:#7f9bc0"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage"><span class="tag pick">New</span><img src="assets/fetch-a.jpg" alt="Fetch mascot"></div>
+        <div class="body">
+          <div class="name">Fetch <small>AI lead-gen for service businesses</small></div>
+          <p class="desc">A loyal golden retriever delivering the lead and never dropping the job. Deep
+            teal + safety-orange spotlight.</p>
+          <div class="sw"><span style="background:#06231f"></span><span style="background:#136b63"></span><span style="background:#ff7a2f"></span><span style="background:#f6c069"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage"><span class="tag pick">New</span><img src="assets/inq-a.jpg" alt="Inq mascot"></div>
+        <div class="body">
+          <div class="name">Inq <small>AI brand & design</small></div>
+          <p class="desc">A clever octopus art-director — eight arms, a pen in each, makes the ink.
+            Gallery-premium indigo + one ink-violet accent.</p>
+          <div class="sw"><span style="background:#0b0913"></span><span style="background:#2a2340"></span><span style="background:#8a78f2"></span><span style="background:#f3ecdf"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage"><span class="tag pick">New</span><img src="assets/echo-a.jpg" alt="Echo mascot"></div>
+        <div class="body">
+          <div class="name">Echo <small>Faceless AI video / UGC</small></div>
+          <p class="desc">A theatrical parrot — nature's perfect mimic — under a stage spotlight. Velvet
+            plum + warm gold key light.</p>
+          <div class="sw"><span style="background:#160610"></span><span style="background:#5a2350"></span><span style="background:#ffc24a"></span><span style="background:#fbeede"></span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. REFINEMENTS -->
+  <section id="refine">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Refinements (before → after)</h2></div>
+    <p class="sec-note">Two products already had a logo. I only re-cut them where it clearly elevates the
+      brand. Compare and tell me whether to adopt the refined mark or keep the original.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="pair">
+          <div class="half contain"><span class="ba">Before</span><img src="assets/j8nix-original.png" alt="J8NIX original"></div>
+          <div class="half"><span class="ba">After</span><img src="assets/j8nix-refine-a.jpg" alt="J8NIX refined"></div>
+        </div>
+        <div class="body">
+          <div class="name">J8NIX <small>Smart operations OS</small></div>
+          <p class="desc">The original hairline wordmark is elegant but very light. The refined mark turns
+            the "8" into a confident infinity-flow glyph in warm peach on charcoal — bolder, more
+            ownable, still premium.</p>
+          <div class="sw"><span style="background:#1c1c1e"></span><span style="background:#f5d0a8"></span><span style="background:#e8b98a"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pair">
+          <div class="half contain" style="background:#000"><span class="ba">Before</span><img src="assets/shomer-original.png" alt="Shomer original badge"></div>
+          <div class="half"><span class="ba">After</span><img src="assets/shomer-refine-a.jpg" alt="Shomer refined crest"></div>
+        </div>
+        <div class="body">
+          <div class="name">Shomer <small>Community safety</small></div>
+          <p class="desc">The original is a strong, detailed sheriff-style badge (a literal circle). The
+            refined crest keeps the Star-of-David + silver/gold guardian feel but as a cleaner, modern,
+            un-boxed shield. Optional — only adopt if you prefer the cleaner read.</p>
+          <div class="sw"><span style="background:#1b1b1d"></span><span style="background:#c9ccce"></span><span style="background:#d9b65a"></span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. LOCKED -->
+  <section id="locked">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Locked — not touched</h2></div>
+    <p class="sec-note">Shown for family context only. The studio mark is a real fixed asset and the
+      Trashure-Hunters logos are locked (TH26). Neither was regenerated or altered.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="stage contain" style="background:#211b3a"><span class="tag">Real asset</span><img src="assets/studio-3s.png" alt="3Shamrocks Studio logo"></div>
+        <div class="body">
+          <div class="name">3Shamrocks Studio <small>The parent brand · green-heart thread</small></div>
+          <p class="desc">The real studio logo — the green-heart sprout that every product quietly echoes.
+            Never fabricated.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stage contain" style="background:#0f0f12"><span class="tag">Locked TH26</span><img src="assets/th26.png" alt="Trashure-Hunters logo"></div>
+        <div class="body">
+          <div class="name">Trashure-Hunters <small>Locked brand</small></div>
+          <p class="desc">TH26 logos are final and were left exactly as-is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="approve">
+    <h3>Step 1 gate — your call, Dave 👀</h3>
+    <p>Approve the picks as-is, or tell me which to swap (Milo A/B, Hogen scales/shield, J8NIX & Shomer
+      keep-or-refine). On your word I move to <b>Step 2</b> — building each brand's full kit (type,
+      color, components) on these marks.</p>
+  </div>
+
+  <footer>
+    Generated with real xAI Grok art · <b>grok-imagine-image</b> · 14 images.<br>
+    © 2026 3Shamrocks Studio — internal design review. Not for distribution.
+  </footer>
+
+</div>
+</body>
+</html>
